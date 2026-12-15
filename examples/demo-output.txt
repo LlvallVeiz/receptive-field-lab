@@ -1,0 +1,25 @@
+== 1. Three stacked 3x3 convs (the VGG argument) ==
+layer                 k  s  p  d  k_eff    RF  jump  start  RF span        out
+conv3p1               3  1  1  1      3     3     1      0  [-1, 1]         224
+conv3p1               3  1  1  1      3     5     1      0  [-2, 2]         224
+conv3p1               3  1  1  1      3     7     1      0  [-3, 3]         224
+RF 7 at jump 1, same as one 7x7 conv, with two extra nonlinearities.
+
+== 2. Famous architectures: final RF / jump / output ==
+vgg16      input 224x224 -> 7x7, RF=212, jump=32
+alexnet    input 227x227 -> 6x6, RF=195, jump=32
+resnet18   input 224x224 -> 7x7, RF=435, jump=32
+
+== 3. Same context (RF=31), three ways, 256x256 input ==
+dilated  RF=31 jump=1 output=256x256
+strided  RF=31 jump=16 output=16x16
+pooling  RF=31 jump=8 output=32x32
+
+== 4. Effective receptive field: exact path counts (ones stack) ==
+6 stacked 3x3 all-ones convs: theoretical RF 13x13, center paths 19881, corner paths 1, total 531441
+mass within radius 2: 38.6%, radius 3: 67.1%, sigma=2.00 px
+
+== 5. Effective receptive field: measured on a random ReLU CNN ==
+6 layers x 8 channels, |gradient| of the center unit averaged over 128 random networks/inputs (seed 42)
+theoretical RF 13x13, peak at center: true, sigma=2.57 px (half-width 6 px)
+gradient mass within radius 1: 10.1%, radius 2: 24.4%, radius 3: 46.6%, radius 6: 94.8%
